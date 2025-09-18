@@ -927,7 +927,7 @@ LRESULT CALLBACK WndProc(HWND Window, UINT message, WPARAM wParam, LPARAM lParam
 					D3D12_RESOURCE_DESC ResourceDesc = { 0 };
 					ResourceDesc.Dimension = D3D12_RESOURCE_DIMENSION_BUFFER;
 					ResourceDesc.Alignment = 0;
-					ResourceDesc.Width = RoundUpToNearestMultiple(TEXTURE_WIDTH * TEXTURE_BPP, D3D12_TEXTURE_DATA_PITCH_ALIGNMENT) * TEXTURE_HEIGHT;//todo: last row doesn't need padding
+					ResourceDesc.Width = RoundUpToNearestMultiple(TEXTURE_WIDTH * TEXTURE_BPP, D3D12_TEXTURE_DATA_PITCH_ALIGNMENT) * TEXTURE_HEIGHT;
 					ResourceDesc.Height = 1;
 					ResourceDesc.DepthOrArraySize = 1;
 					ResourceDesc.MipLevels = 1;
