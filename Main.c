@@ -653,8 +653,13 @@ int main()
 	THROW_ON_FAIL(ID3D12CommandQueue_Release(DxObjects.CommandQueue));
 	THROW_ON_FAIL(ID3D12CommandQueue_Release(DxObjects.CopyQueue));
 	THROW_ON_FAIL(IDXGIAdapter3_Release(DxObjects.Adapter));
+
+
+#ifdef _DEBUG
+	THROW_ON_FAIL(ID3D12InfoQueue_Release(InfoQueue));
+#endif
+
 	THROW_ON_FAIL(ID3D12Device10_Release(Device));
-	THROW_ON_FAIL(ID3D12Device10_Release(Device));//for some reason the Device object needs to be released twice. probably a driver bug \o/
 	THROW_ON_FALSE(CloseHandle(SyncObjects.FenceEvent));
 
 #ifdef _DEBUG
